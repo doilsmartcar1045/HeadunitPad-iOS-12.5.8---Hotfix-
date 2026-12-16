@@ -15,22 +15,19 @@ final class TrackpadViewController: UIViewController {
         label.text = "Single-finger drag to move cursor\nTap to click\nTap once, then hold-and-drag\nTwo-finger pinch to zoom"
         label.numberOfLines = 4
         label.textAlignment = .center
-        label.textColor = .secondaryLabel
+        label.textColor = .darkGray
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
     private lazy var settingsButton: UIButton = {
-        var config = UIButton.Configuration.plain()
-        config.image = UIImage(systemName: "slider.horizontal.3")
-        config.baseForegroundColor = .white
-        config.baseBackgroundColor = UIColor.black.withAlphaComponent(0.35)
-        config.cornerStyle = .capsule
-        config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Settings", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = UIColor.black.withAlphaComponent(0.35)
+        button.layer.cornerRadius = 18
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.addTarget(self, action: #selector(showSettingsMenu), for: .touchUpInside)
+        button.addTarget(self, action: #selector(settingsButtonTapped), for: .touchUpInside)
         return button
     }()
 
@@ -46,7 +43,7 @@ final class TrackpadViewController: UIViewController {
 
     private let cursorView: UIView = {
         let view = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 16))
-        view.backgroundColor = .systemBlue
+        view.backgroundColor = .blue
         view.layer.cornerRadius = 8
         view.layer.borderColor = UIColor.white.cgColor
         view.layer.borderWidth = 2
@@ -59,7 +56,7 @@ final class TrackpadViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .white
 
         view.addSubview(titleLabel)
         view.addSubview(hintLabel)
