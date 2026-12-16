@@ -27,14 +27,14 @@ jobs:
 
       - name: Build generic iOS device app
         run: |
-          xcodebuild clean build \\
-            -workspace HeadunitPad.xcworkspace \\
-            -scheme HeadunitPad \\
-            -configuration Release \\
-            -sdk iphoneos \\
-            -destination 'generic/platform=iOS' \\
-            -derivedDataPath "$RUNNER_TEMP/HeadunitPadDerivedData" \\
-            CODE_SIGNING_ALLOWED=NO \\
+          xcodebuild clean build \
+            -workspace HeadunitPad.xcworkspace \
+            -scheme HeadunitPad \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/HeadunitPadDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
       - name: Upload unsigned app bundle
