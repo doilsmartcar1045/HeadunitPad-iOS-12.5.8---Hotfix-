@@ -40,9 +40,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
-      - name: Upload unsigned app bundle
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/HeadunitPadDerivedData/Build/Products/Release-iphoneos/HeadunitPad.app" "$RUNNER_TEMP/ipa/Payload/HeadunitPad.app"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/HeadunitPad-iOS12-arm64.ipa" Payload)
+
+      - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: HeadunitPad-iOS12-arm64-app
-          path: ${{ runner.temp }}/HeadunitPadDerivedData/Build/Products/Release-iphoneos/HeadunitPad.app
+          name: HeadunitPad-iOS12-arm64-IPA
+          path: ${{ runner.temp }}/HeadunitPad-iOS12-arm64.ipa
           if-no-files-found: error
