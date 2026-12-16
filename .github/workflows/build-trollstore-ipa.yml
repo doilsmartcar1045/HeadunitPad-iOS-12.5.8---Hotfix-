@@ -1,6 +1,9 @@
-name: Build TrollStore IPA
+name: iOS 12.5.8 Wireless Build
 
 on:
+  push:
+    branches:
+      - ios12-wireless-ipad-mini2
   workflow_dispatch:
 
 permissions:
@@ -8,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and Package IPA
+    name: Build for iPad mini 2 (arm64 / iOS 12)
     runs-on: macos-latest
     steps:
       - name: Checkout
@@ -19,17 +22,24 @@ jobs:
         with:
           xcode-version: latest-stable
 
-      - name: Install build dependencies
+      - name: Install CocoaPods dependencies
+        run: pod install
+
+      - name: Build generic iOS device app
         run: |
-          brew install ldid
-          pod install
+          xcodebuild clean build \\
+            -workspace HeadunitPad.xcworkspace \\
+            -scheme HeadunitPad \\
+            -configuration Release \\
+            -sdk iphoneos \\
+            -destination 'generic/platform=iOS' \\
+            -derivedDataPath "$RUNNER_TEMP/HeadunitPadDerivedData" \\
+            CODE_SIGNING_ALLOWED=NO \\
+            CODE_SIGNING_REQUIRED=NO
 
-      - name: Build, sign, and verify TrollStore IPA
-        run: scripts/build_trollstore_ipa.sh "$RUNNER_TEMP/headunitpad-ipa"
-
-      - name: Upload IPA
+      - name: Upload unsigned app bundle
         uses: actions/upload-artifact@v4
         with:
-          name: TrollStore-IPA
-          path: ${{ runner.temp }}/headunitpad-ipa/HeadunitPad.ipa
+          name: HeadunitPad-iOS12-arm64-app
+          path: ${{ runner.temp }}/HeadunitPadDerivedData/Build/Products/Release-iphoneos/HeadunitPad.app
           if-no-files-found: error
