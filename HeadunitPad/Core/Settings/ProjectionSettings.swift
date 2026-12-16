@@ -214,8 +214,7 @@ enum ProjectionSettings {
 
     static var fpsLimit: ProjectionFpsLimit {
         get {
-            let value = defaults.integer(forKey: fpsLimitKey)
-            return ProjectionFpsLimit(rawValue: value) ?? .fps30
+            return .fps30
         }
         set {
             defaults.set(newValue.rawValue, forKey: fpsLimitKey)
