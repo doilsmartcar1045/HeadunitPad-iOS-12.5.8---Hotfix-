@@ -143,13 +143,10 @@ enum ProjectionSettings {
         get {
             let value = defaults.integer(forKey: videoResolutionKey)
             if let resolution = ProjectionVideoResolution(rawValue: value),
-               resolution == .r800x480 || resolution == .r1280x720 || resolution == .r768x1024 {
+               availableResolutions(for: orientation).contains(resolution) {
                 return resolution
             }
-            if orientation == .portrait {
-                return .r768x1024
-            }
-            return .r800x480
+            return orientation == .portrait ? .r768x1024 : .r800x480
         }
         set {
             defaults.set(newValue.rawValue, forKey: videoResolutionKey)
@@ -164,10 +161,9 @@ enum ProjectionSettings {
         set {
             defaults.set(newValue.rawValue, forKey: orientationKey)
             if newValue == .portrait {
-                let currentRes = videoResolution
-                if currentRes == .r800x480 {
-                    videoResolution = .r768x1024
-                }
+                videoResolution = .r768x1024
+            } else if videoResolution == .r768x1024 {
+                videoResolution = .r800x480
             }
         }
     }
