@@ -18,8 +18,8 @@ completed_this_session:
   - Set project, app, and test deployment targets to iOS 12.0.
   - Added iOS 12 AppDelegate window startup and availability annotation to SceneDelegate.
   - Removed USB connection orchestration, USB UI, wired AAP handshake profile, USB-only sources/tests, USB entitlements, TrollUSBHostKit, and TrollStore IPA packaging.
-  - Replaced newer UIKit button configuration and system colors in the primary UI with iOS 12-compatible controls.
-  - Added GitHub Actions generic arm64 iOS build and unsigned IPA packaging workflow.
+  - Replaced newer UIKit button configuration and system colors in primary UI with iOS 12-compatible controls.
+  - Added GitHub Actions macOS 15 generic arm64 iOS build and unsigned IPA packaging workflow, limited to PR code changes.
   - Set mini 2 projection profile to 800x480 and 30 FPS; limited higher-load modes.
   - Rewrote PRD and README for wireless-only iPad mini 2 support.
 
@@ -43,10 +43,10 @@ modified_files:
   - Removed USB-only source, tests, entitlement, and TrollStore packaging script files.
 
 verification:
-  - Static scan: no USB/AOA/TrollStore references remain in the app source files scanned.
-  - Static scan: no async/await or Task runtime usage remains in app Swift sources scanned.
+  - Static scan: no USB/AOA/TrollStore references remain in scanned app source files.
+  - Static scan: no async/await or Task runtime usage remains in scanned app Swift sources.
   - Static scan: no UIButton.Configuration, SF Symbols, or iOS 13 system label colors remain in scanned UI sources.
-  - GitHub Actions run 49778441494: queued; no job logs or build result available yet.
+  - GitHub Actions run 49778816619: queued; no job logs or build result available yet.
   - Local Xcode build: unavailable in this environment.
   - Physical device: not tested.
 
