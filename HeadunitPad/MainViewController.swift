@@ -52,54 +52,49 @@ class MainViewController: UIViewController {
         let label = UILabel()
         label.text = "Android Auto for iPad"
         label.font = .systemFont(ofSize: 20, weight: .regular)
-        label.textColor = .secondaryLabel
+        label.textColor = .darkGray
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
-    private static let wiredConnectTitle = "Wired: Connect via USB"
 
     private let statusLabel: UILabel = {
         let label = UILabel()
         label.text = "Ready to connect"
         label.font = .systemFont(ofSize: 16, weight: .medium)
-        label.textColor = .tertiaryLabel
+        label.textColor = .gray
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
     private lazy var connectButton: UIButton = {
-        var config = UIButton.Configuration.filled()
-        config.title = "Wireless: Scan for Devices"
-        config.image = UIImage(systemName: "wifi")
-        config.imagePadding = 8
-        config.cornerStyle = .large
-        config.buttonSize = .large
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Wireless: Scan for Devices", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = .blue
+        button.layer.cornerRadius = 12
+        button.titleLabel?.font = .boldSystemFont(ofSize: 18)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(connectButtonTapped), for: .touchUpInside)
         return button
     }()
 
     private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
+        let indicator = UIActivityIndicatorView(style: .gray)
         indicator.hidesWhenStopped = true
         indicator.translatesAutoresizingMaskIntoConstraints = false
         return indicator
     }()
 
     private lazy var settingsButton: UIButton = {
-        var config = UIButton.Configuration.plain()
-        config.image = UIImage(systemName: "gearshape.fill")
-        config.baseForegroundColor = .white
-        config.baseBackgroundColor = UIColor.black.withAlphaComponent(0.35)
-        config.cornerStyle = .capsule
-        config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Settings", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = UIColor.black.withAlphaComponent(0.35)
+        button.layer.cornerRadius = 18
+        button.contentEdgeInsets = UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(settingsButtonTapped), for: .touchUpInside)
         button.isHidden = true
@@ -107,39 +102,22 @@ class MainViewController: UIViewController {
     }()
 
     private lazy var manualIPButton: UIButton = {
-        var config = UIButton.Configuration.tinted()
-        config.title = "Wireless: Enter IP Manually"
-        config.image = UIImage(systemName: "keyboard")
-        config.imagePadding = 8
-        config.cornerStyle = .medium
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Wireless: Enter IP Manually", for: .normal)
+        button.setTitleColor(.blue, for: .normal)
+        button.backgroundColor = UIColor.blue.withAlphaComponent(0.10)
+        button.layer.cornerRadius = 10
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(manualIPButtonTapped), for: .touchUpInside)
         return button
     }()
 
-    private lazy var usbProbeButton: UIButton = {
-        var config = UIButton.Configuration.tinted()
-        config.title = Self.wiredConnectTitle
-        config.image = UIImage(systemName: "cable.connector")
-        config.imagePadding = 8
-        config.cornerStyle = .medium
-
-        let button = UIButton(configuration: config)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        button.addTarget(self, action: #selector(usbProbeButtonTapped), for: .touchUpInside)
-        return button
-    }()
-
     private lazy var disconnectButton: UIButton = {
-        var config = UIButton.Configuration.filled()
-        config.title = "Disconnect"
-        config.cornerStyle = .large
-        config.buttonSize = .large
-        config.baseBackgroundColor = .systemRed
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Disconnect", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = .red
+        button.layer.cornerRadius = 12
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(disconnectButtonTapped), for: .touchUpInside)
         button.isHidden = true
@@ -194,7 +172,9 @@ class MainViewController: UIViewController {
     }
 
     private func applyOrientationLock() {
-        setNeedsUpdateOfSupportedInterfaceOrientations()
+        if #available(iOS 16.0, *) {
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+        }
         touchOverlayView.isMultipleTouchEnabled = true
 
         let targetMask = supportedInterfaceOrientations
@@ -226,7 +206,7 @@ class MainViewController: UIViewController {
     // MARK: - Setup
 
     private func setupUI() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .white
 
         videoContainerView.addSubview(videoRenderer)
         videoContainerView.addSubview(touchOverlayView)
@@ -241,7 +221,6 @@ class MainViewController: UIViewController {
         view.addSubview(activityIndicator)
         view.addSubview(settingsButton)
         view.addSubview(manualIPButton)
-        view.addSubview(usbProbeButton)
         view.addSubview(disconnectButton)
 
         NSLayoutConstraint.activate([
@@ -306,11 +285,6 @@ class MainViewController: UIViewController {
             manualIPButton.topAnchor.constraint(equalTo: connectButton.bottomAnchor, constant: 16),
             manualIPButton.widthAnchor.constraint(equalToConstant: connectControlWidth),
 
-            // Wired USB Probe Button
-            usbProbeButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            usbProbeButton.topAnchor.constraint(equalTo: manualIPButton.bottomAnchor, constant: 12),
-            usbProbeButton.widthAnchor.constraint(equalToConstant: connectControlWidth),
-
             // Disconnect Button
             disconnectButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             disconnectButton.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 48),
@@ -318,7 +292,7 @@ class MainViewController: UIViewController {
 
             // Activity Indicator
             activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            activityIndicator.topAnchor.constraint(equalTo: usbProbeButton.bottomAnchor, constant: 24),
+            activityIndicator.topAnchor.constraint(equalTo: manualIPButton.bottomAnchor, constant: 24),
 
             // Settings Button
             settingsButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
@@ -340,12 +314,11 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .tertiaryLabel
+            statusLabel.textColor = .gray
             connectButton.isHidden = false
             connectButton.isEnabled = true
             updateConnectButtonTitle()
             manualIPButton.isHidden = false
-            usbProbeButton.isHidden = false
             disconnectButton.isHidden = true
             activityIndicator.stopAnimating()
 
@@ -357,10 +330,9 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = true
             activityIndicator.startAnimating()
 
@@ -372,10 +344,9 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = false
             activityIndicator.startAnimating()
 
@@ -387,10 +358,9 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = !connectionManager.usbProbeState.isRunning
             disconnectButton.isHidden = true
             activityIndicator.startAnimating()
 
@@ -402,10 +372,9 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .systemBlue
+            statusLabel.textColor = .blue
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = false
             activityIndicator.startAnimating()
 
@@ -417,10 +386,9 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = true
             statusLabel.isHidden = true
             statusLabel.text = "Connected to \(connectionManager.connectedDevice?.displayName ?? "device")"
-            statusLabel.textColor = .systemGreen
+            statusLabel.textColor = .green
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = true
             activityIndicator.stopAnimating()
 
@@ -433,10 +401,9 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = true
             activityIndicator.startAnimating()
 
@@ -449,20 +416,17 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail.isEmpty ? message : connectionManager.statusDetail
-            statusLabel.textColor = .systemRed
+            statusLabel.textColor = .red
             connectButton.isHidden = false
             connectButton.isEnabled = true
             updateConnectButtonTitle()
             manualIPButton.isHidden = false
-            usbProbeButton.isHidden = false
             disconnectButton.isHidden = true
             activityIndicator.stopAnimating()
         }
     }
 
-    /// The connection mode setting only selects between wireless strategies, so
-    /// every title here stays under the Wireless label. The wired path has its own
-    /// button and does not participate in the mode.
+    /// Connection modes select between the available wireless strategies.
     private func updateConnectButtonTitle() {
         let title: String
         switch ProjectionSettings.connectionMode {
@@ -473,7 +437,7 @@ class MainViewController: UIViewController {
         case .directHeadunit:
             title = "Wireless: Scan Headunit"
         }
-        connectButton.configuration?.title = title
+        connectButton.setTitle(title, for: .normal)
     }
 
     private func startVideoWatchdog() {
@@ -547,34 +511,6 @@ class MainViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    @objc private func usbProbeButtonTapped() {
-        if connectionManager.usbProbeState.isRunning {
-            connectionManager.stopUSBProbe()
-            return
-        }
-        guard case .missing = USBHostEntitlements.current() else {
-            connectionManager.startUSBProbe()
-            return
-        }
-        presentMissingUSBEntitlementsAlert()
-    }
-
-    /// Without the entitlements libusb simply enumerates nothing, which reads as
-    /// "no phone attached" and sends people looking for a cable fault they do not
-    /// have. Say what is actually wrong instead of starting a doomed attempt.
-    private func presentMissingUSBEntitlementsAlert() {
-        let alert = UIAlertController(
-            title: "Wired USB Needs TrollStore",
-            message: "This copy of HeadunitPad was installed without the USB Host "
-                + "entitlements, so it cannot talk to the phone over the cable. "
-                + "Install the TrollStore IPA to use the wired connection. "
-                + "Wireless Android Auto works either way.",
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: "OK", style: .cancel))
-        present(alert, animated: true)
-    }
-
     @objc private func disconnectButtonTapped() {
         connectionManager.disconnect()
     }
@@ -644,12 +580,6 @@ class MainViewController: UIViewController {
         if connectionManager.state == .running {
             alert.addAction(UIAlertAction(title: "Connection Details", style: .default) { [weak self] _ in
                 self?.presentConnectionDetails()
-            })
-            alert.addAction(UIAlertAction(title: "Open Video-Only Window", style: .default) { [weak self] _ in
-                self?.openVideoOnlyWindow()
-            })
-            alert.addAction(UIAlertAction(title: "Open Trackpad Window", style: .default) { [weak self] _ in
-                self?.openTrackpadWindow()
             })
             alert.addAction(UIAlertAction(title: "Disconnect", style: .destructive) { [weak self] _ in
                 self?.connectionManager.disconnect()
@@ -728,7 +658,7 @@ class MainViewController: UIViewController {
     private func presentFpsMenu() {
         let alert = UIAlertController(title: "FPS", message: nil, preferredStyle: .actionSheet)
 
-        for option in [ProjectionFpsLimit.fps30, .fps60] {
+        for option in [ProjectionFpsLimit.fps30] {
             let title = option == ProjectionSettings.fpsLimit ? "\(option.title) (Current)" : option.title
             alert.addAction(UIAlertAction(title: title, style: .default) { [weak self] _ in
                 ProjectionSettings.fpsLimit = option
@@ -835,48 +765,6 @@ class MainViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    private func updateUSBProbeUI(_ state: USBProbeState) {
-        switch state {
-        case .idle:
-            usbProbeButton.configuration?.title = Self.wiredConnectTitle
-        case .running(let status):
-            usbProbeButton.configuration?.title = "Cancel Wired Connection"
-            connectButton.isEnabled = false
-            manualIPButton.isEnabled = false
-            statusLabel.text = status
-            statusLabel.textColor = .systemBlue
-            activityIndicator.startAnimating()
-        case .succeeded:
-            // No alert on success: the video has just appeared and an alert would
-            // cover it. Settings > Diagnostics still has the full report.
-            finishUSBProbeUI(status: "Android Auto is running over USB", color: .systemGreen)
-        case .failed(let message):
-            finishUSBProbeUI(status: message, color: .systemRed)
-            presentUSBProbeResult(title: "Wired Connection Failed")
-        case .cancelled:
-            finishUSBProbeUI(status: "Wired connection cancelled", color: .secondaryLabel)
-        }
-    }
-
-    private func finishUSBProbeUI(status: String, color: UIColor) {
-        usbProbeButton.configuration?.title = Self.wiredConnectTitle
-        connectButton.isEnabled = true
-        manualIPButton.isEnabled = true
-        statusLabel.text = status
-        statusLabel.textColor = color
-        activityIndicator.stopAnimating()
-    }
-
-    private func presentUSBProbeResult(title: String) {
-        let details = combinedDiagnosticLines().joined(separator: "\n")
-        let alert = UIAlertController(title: title, message: details, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Copy Diagnostics", style: .default) { [weak self] _ in
-            UIPasteboard.general.string = self?.combinedDiagnosticLines().joined(separator: "\n")
-        })
-        alert.addAction(UIAlertAction(title: "Close", style: .cancel))
-        present(alert, animated: true)
-    }
-
     private func combinedDiagnosticLines() -> [String] {
         connectionManager.diagnosticLines()
             + [""]
@@ -888,26 +776,6 @@ class MainViewController: UIViewController {
             popover.sourceView = settingsButton
             popover.sourceRect = settingsButton.bounds
             popover.permittedArrowDirections = [.up, .down]
-        }
-    }
-
-    private func openVideoOnlyWindow() {
-        let activity = NSUserActivity(activityType: AppDelegate.videoOnlyWindowActivityType)
-        activity.title = "HeadunitPad Video Only"
-        UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil) { error in
-            print("MainViewController: Failed to open video-only window: \(error)")
-        }
-        connectionManager.requestVideoRecoveryForNewDisplay()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
-            self?.connectionManager.requestVideoRecoveryForNewDisplay()
-        }
-    }
-
-    private func openTrackpadWindow() {
-        let activity = NSUserActivity(activityType: AppDelegate.trackpadWindowActivityType)
-        activity.title = "HeadunitPad Trackpad"
-        UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil) { error in
-            print("MainViewController: Failed to open trackpad window: \(error)")
         }
     }
 
@@ -962,7 +830,7 @@ extension MainViewController: ConnectionManagerDelegate {
     func connectionManager(_ manager: ConnectionManager, didDiscoverDevice device: DiscoveredDevice) {
         if manager.discoveredDevices.count == 1 {
             statusLabel.text = "Found: \(device.displayName)"
-            statusLabel.textColor = .systemBlue
+            statusLabel.textColor = .blue
         }
 
         let alert = UIAlertController(title: "Device Found",
@@ -990,7 +858,4 @@ extension MainViewController: ConnectionManagerDelegate {
         audioPlayer.playPCM(data, on: channel)
     }
 
-    func connectionManager(_ manager: ConnectionManager, didChangeUSBProbeState state: USBProbeState) {
-        updateUSBProbeUI(state)
-    }
 }

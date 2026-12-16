@@ -133,7 +133,7 @@ enum ProjectionSettings {
     private static let connectionModeKey = "projection-connection-mode"
     private static let autoReconnectKey = "projection-auto-reconnect"
     private static var cachedCellularSupport: Bool?
-    private static let portraitCompatibilityResolution: ProjectionVideoResolution = .r1920x1080
+    private static let portraitCompatibilityResolution: ProjectionVideoResolution = .r768x1024
     static let defaultDpi = 160
     static let minDpi = 80
     static let maxDpi = 640
@@ -142,13 +142,11 @@ enum ProjectionSettings {
     static var videoResolution: ProjectionVideoResolution {
         get {
             let value = defaults.integer(forKey: videoResolutionKey)
-            if let resolution = ProjectionVideoResolution(rawValue: value) {
+            if let resolution = ProjectionVideoResolution(rawValue: value),
+               availableResolutions(for: orientation).contains(resolution) {
                 return resolution
             }
-            if orientation == .portrait {
-                return .r768x1024
-            }
-            return .r1280x720
+            return orientation == .portrait ? .r768x1024 : .r800x480
         }
         set {
             defaults.set(newValue.rawValue, forKey: videoResolutionKey)
@@ -163,10 +161,9 @@ enum ProjectionSettings {
         set {
             defaults.set(newValue.rawValue, forKey: orientationKey)
             if newValue == .portrait {
-                let currentRes = videoResolution
-                if currentRes == .r800x480 {
-                    videoResolution = .r768x1024
-                }
+                videoResolution = .r768x1024
+            } else if videoResolution == .r768x1024 {
+                videoResolution = .r800x480
             }
         }
     }
@@ -191,9 +188,9 @@ enum ProjectionSettings {
     static func availableResolutions(for orientation: ProjectionOrientation) -> [ProjectionVideoResolution] {
         switch orientation {
         case .landscape:
-            return [.r800x480, .r1280x720, .r1920x1080, .r768x1024]
+            return [.r800x480, .r1280x720]
         case .portrait:
-            return [.r768x1024, .r1200x1600, .r1280x720, .r1920x1080]
+            return [.r768x1024]
         }
     }
 
@@ -213,8 +210,7 @@ enum ProjectionSettings {
 
     static var fpsLimit: ProjectionFpsLimit {
         get {
-            let value = defaults.integer(forKey: fpsLimitKey)
-            return ProjectionFpsLimit(rawValue: value) ?? .fps30
+            return .fps30
         }
         set {
             defaults.set(newValue.rawValue, forKey: fpsLimitKey)
@@ -227,7 +223,7 @@ enum ProjectionSettings {
         if orientation == .portrait {
             return .fps30
         }
-        return fpsLimit
+        return .fps30
     }
 
     static var effectiveDpi: Int {

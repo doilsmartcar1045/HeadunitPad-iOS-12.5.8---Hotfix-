@@ -1,0 +1,60 @@
+name: iOS 12.5.8 Wireless Build
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'HeadunitPad/**'
+      - 'HeadunitPad.xcodeproj/**'
+      - 'Podfile'
+      - '.github/workflows/build-ios12-wireless.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios12-wireless-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for iPad mini 2 (arm64 / iOS 12)
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install CocoaPods dependencies
+        run: pod install
+
+      - name: Build generic iOS device app
+        run: |
+          xcodebuild clean build \
+            -workspace HeadunitPad.xcworkspace \
+            -scheme HeadunitPad \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/HeadunitPadDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/HeadunitPadDerivedData/Build/Products/Release-iphoneos/HeadunitPad.app" "$RUNNER_TEMP/ipa/Payload/HeadunitPad.app"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/HeadunitPad-iOS12-arm64.ipa" Payload)
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeadunitPad-iOS12-arm64-IPA
+          path: ${{ runner.temp }}/HeadunitPad-iOS12-arm64.ipa
+          if-no-files-found: error
