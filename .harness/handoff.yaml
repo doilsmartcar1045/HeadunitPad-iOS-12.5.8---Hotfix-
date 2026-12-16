@@ -14,21 +14,25 @@ current_task: ios12_task_1
 status: in_progress
 
 completed_this_session:
-  - Created branch ios12-wireless-ipad-mini2.
-  - Set app and test deployment targets to iOS 12.0.
+  - Created branch ios12-wireless-ipad-mini2 and draft PR #1.
+  - Set project, app, and test deployment targets to iOS 12.0.
   - Added iOS 12 AppDelegate window startup and availability annotation to SceneDelegate.
-  - Removed USB connection orchestration, USB UI, USB-only source/tests, USB entitlements, TrollUSBHostKit dependency, and TrollStore packaging script.
-  - Replaced newer UIKit button configuration and system colors in primary UI with iOS 12-compatible controls.
-  - Added a branch-push GitHub Actions generic arm64 build workflow.
+  - Removed USB connection orchestration, USB UI, wired AAP handshake profile, USB-only sources/tests, USB entitlements, TrollUSBHostKit, and TrollStore IPA packaging.
+  - Replaced newer UIKit button configuration and system colors in the primary UI with iOS 12-compatible controls.
+  - Added GitHub Actions generic arm64 iOS build and unsigned IPA packaging workflow.
+  - Set mini 2 projection profile to 800x480 and 30 FPS; limited higher-load modes.
   - Rewrote PRD and README for wireless-only iPad mini 2 support.
 
 modified_files:
   - HeadunitPad.xcodeproj/project.pbxproj
   - Podfile
-  - .github/workflows/build-trollstore-ipa.yml
+  - .github/workflows/build-ios12-wireless.yml
   - HeadunitPad/AppDelegate.swift
   - HeadunitPad/SceneDelegate.swift
+  - HeadunitPad/Core/AAP/AapTransport.swift
   - HeadunitPad/Core/Network/ConnectionManager.swift
+  - HeadunitPad/Core/Network/Discovery.swift
+  - HeadunitPad/Core/Settings/ProjectionSettings.swift
   - HeadunitPad/MainViewController.swift
   - HeadunitPad/TrackpadViewController.swift
   - HeadunitPad/VideoOnlyViewController.swift
@@ -36,23 +40,23 @@ modified_files:
   - README.md
   - .harness/progress.yaml
   - .harness/handoff.yaml
-  - Removed USB-only source, tests, entitlement, and packaging script files.
+  - Removed USB-only source, tests, entitlement, and TrollStore packaging script files.
 
 verification:
-  - Static scan: no async/await or Task remains in scanned app Swift sources.
-  - Static scan: no UIButton.Configuration, SF Symbols, or newer system label colors remain in scanned primary UI.
-  - Remote workflow: not yet verified; Actions API returned zero runs.
-  - Local Xcode build: not available.
+  - Static scan: no USB/AOA/TrollStore references remain in the app source files scanned.
+  - Static scan: no async/await or Task runtime usage remains in app Swift sources scanned.
+  - Static scan: no UIButton.Configuration, SF Symbols, or iOS 13 system label colors remain in scanned UI sources.
+  - GitHub Actions run 49778441494: queued; no job logs or build result available yet.
+  - Local Xcode build: unavailable in this environment.
   - Physical device: not tested.
 
 known_risks:
-  - More iOS 13+ UIKit APIs may remain in secondary controllers or code paths.
-  - OpenSSL-Universal 3.6 and the current project format need an actual Xcode build check at iOS 12.
-  - MainViewController still contains iOS 16 orientation behavior behind availability checks.
-  - Network.framework is available from iOS 12, but runtime behavior still needs device validation.
-  - A7 / 1 GB memory may require lower video buffering and strict frame-rate/resolution limits.
+  - OpenSSL-Universal 3.6 and CocoaPods resolution still need remote validation against iOS 12.0.
+  - Additional iOS 13+ APIs may be uncovered by the compiler.
+  - A7 / 1 GB memory may require additional video buffer tuning after hardware tests.
+  - An unsigned IPA requires re-signing through a compatible sideloading workflow.
 
-next_task: Fix remaining iOS 12 compile and availability issues using the generic arm64 build result.
+next_task: Obtain the queued GitHub Actions build result and fix any compiler or dependency failures.
 
 important:
   - Keep wireless-only scope. Do not reintroduce USB or TrollStore-specific behavior.
