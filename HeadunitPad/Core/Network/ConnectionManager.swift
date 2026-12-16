@@ -60,6 +60,11 @@ class ConnectionManager {
     private let locationCapture = LocationCapture()
     private var aapTransport: AapTransport?
     private var activeConnection: ByteStreamConnection?
+    private var reconnectWorkItem: DispatchWorkItem?
+    private var isUserInitiatedDisconnect = false
+    private var hasTriggeredWirelessHelper = false
+    private var hasReceivedAaMediaMetadata = false
+    private let reconnectDelay: TimeInterval = 2.0
 
     private(set) var state: ConnectionState = .disconnected {
         didSet {
@@ -253,7 +258,6 @@ class ConnectionManager {
             "Helper triggered: \(hasTriggeredWirelessHelper ? "Yes" : "No")",
             "Connected device: \(device?.displayName ?? "None")",
             "Connected endpoint: \(device.map { "\($0.ip):\($0.port)" } ?? "None")",
-            "USB host entitlements: \(entitlements)",
             "",
         ]
         return connectionLines + liveVideoLines
