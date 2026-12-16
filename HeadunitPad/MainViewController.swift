@@ -344,7 +344,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = false
@@ -358,7 +358,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -401,7 +401,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -832,7 +832,7 @@ extension MainViewController: ConnectionManagerDelegate {
     func connectionManager(_ manager: ConnectionManager, didDiscoverDevice device: DiscoveredDevice) {
         if manager.discoveredDevices.count == 1 {
             statusLabel.text = "Found: \(device.displayName)"
-            statusLabel.textColor = .systemBlue
+            statusLabel.textColor = .blue
         }
 
         let alert = UIAlertController(title: "Device Found",
