@@ -265,10 +265,7 @@ class ConnectionManager {
 
     private func installAapTransport(connection: ByteStreamConnection) {
         activeConnection = connection
-        let transport = AapTransport(
-            connection: connection,
-            handshakeProfile: .network
-        )
+        let transport = AapTransport(connection: connection)
         transport.delegate = self
         aapTransport = transport
     }
