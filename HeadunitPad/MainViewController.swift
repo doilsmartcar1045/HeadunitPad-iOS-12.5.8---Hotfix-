@@ -52,7 +52,7 @@ class MainViewController: UIViewController {
         let label = UILabel()
         label.text = "Android Auto for iPad"
         label.font = .systemFont(ofSize: 20, weight: .regular)
-        label.textColor = .secondaryLabel
+        label.textColor = .darkGray
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -63,42 +63,38 @@ class MainViewController: UIViewController {
         let label = UILabel()
         label.text = "Ready to connect"
         label.font = .systemFont(ofSize: 16, weight: .medium)
-        label.textColor = .tertiaryLabel
+        label.textColor = .gray
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
     private lazy var connectButton: UIButton = {
-        var config = UIButton.Configuration.filled()
-        config.title = "Wireless: Scan for Devices"
-        config.image = UIImage(systemName: "wifi")
-        config.imagePadding = 8
-        config.cornerStyle = .large
-        config.buttonSize = .large
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Wireless: Scan for Devices", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = .blue
+        button.layer.cornerRadius = 12
+        button.titleLabel?.font = .boldSystemFont(ofSize: 18)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(connectButtonTapped), for: .touchUpInside)
         return button
     }()
 
     private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
+        let indicator = UIActivityIndicatorView(style: .gray)
         indicator.hidesWhenStopped = true
         indicator.translatesAutoresizingMaskIntoConstraints = false
         return indicator
     }()
 
     private lazy var settingsButton: UIButton = {
-        var config = UIButton.Configuration.plain()
-        config.image = UIImage(systemName: "gearshape.fill")
-        config.baseForegroundColor = .white
-        config.baseBackgroundColor = UIColor.black.withAlphaComponent(0.35)
-        config.cornerStyle = .capsule
-        config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Settings", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = UIColor.black.withAlphaComponent(0.35)
+        button.layer.cornerRadius = 18
+        button.contentEdgeInsets = UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(settingsButtonTapped), for: .touchUpInside)
         button.isHidden = true
@@ -106,26 +102,22 @@ class MainViewController: UIViewController {
     }()
 
     private lazy var manualIPButton: UIButton = {
-        var config = UIButton.Configuration.tinted()
-        config.title = "Wireless: Enter IP Manually"
-        config.image = UIImage(systemName: "keyboard")
-        config.imagePadding = 8
-        config.cornerStyle = .medium
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Wireless: Enter IP Manually", for: .normal)
+        button.setTitleColor(.blue, for: .normal)
+        button.backgroundColor = UIColor.blue.withAlphaComponent(0.10)
+        button.layer.cornerRadius = 10
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(manualIPButtonTapped), for: .touchUpInside)
         return button
     }()
 
     private lazy var disconnectButton: UIButton = {
-        var config = UIButton.Configuration.filled()
-        config.title = "Disconnect"
-        config.cornerStyle = .large
-        config.buttonSize = .large
-        config.baseBackgroundColor = .systemRed
-
-        let button = UIButton(configuration: config)
+        let button = UIButton(type: .system)
+        button.setTitle("Disconnect", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = .red
+        button.layer.cornerRadius = 12
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(disconnectButtonTapped), for: .touchUpInside)
         button.isHidden = true
@@ -180,7 +172,9 @@ class MainViewController: UIViewController {
     }
 
     private func applyOrientationLock() {
-        setNeedsUpdateOfSupportedInterfaceOrientations()
+        if #available(iOS 16.0, *) {
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+        }
         touchOverlayView.isMultipleTouchEnabled = true
 
         let targetMask = supportedInterfaceOrientations
@@ -212,7 +206,7 @@ class MainViewController: UIViewController {
     // MARK: - Setup
 
     private func setupUI() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .white
 
         videoContainerView.addSubview(videoRenderer)
         videoContainerView.addSubview(touchOverlayView)
@@ -320,7 +314,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .tertiaryLabel
+            statusLabel.textColor = .gray
             connectButton.isHidden = false
             connectButton.isEnabled = true
             updateConnectButtonTitle()
@@ -336,7 +330,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .darkGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -378,7 +372,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .systemBlue
+            statusLabel.textColor = .blue
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = false
@@ -392,7 +386,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = true
             statusLabel.isHidden = true
             statusLabel.text = "Connected to \(connectionManager.connectedDevice?.displayName ?? "device")"
-            statusLabel.textColor = .systemGreen
+            statusLabel.textColor = .green
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -422,7 +416,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail.isEmpty ? message : connectionManager.statusDetail
-            statusLabel.textColor = .systemRed
+            statusLabel.textColor = .red
             connectButton.isHidden = false
             connectButton.isEnabled = true
             updateConnectButtonTitle()
@@ -445,7 +439,7 @@ class MainViewController: UIViewController {
         case .directHeadunit:
             title = "Wireless: Scan Headunit"
         }
-        connectButton.configuration?.title = title
+        connectButton.setTitle(title, for: .normal)
     }
 
     private func startVideoWatchdog() {
@@ -588,12 +582,6 @@ class MainViewController: UIViewController {
         if connectionManager.state == .running {
             alert.addAction(UIAlertAction(title: "Connection Details", style: .default) { [weak self] _ in
                 self?.presentConnectionDetails()
-            })
-            alert.addAction(UIAlertAction(title: "Open Video-Only Window", style: .default) { [weak self] _ in
-                self?.openVideoOnlyWindow()
-            })
-            alert.addAction(UIAlertAction(title: "Open Trackpad Window", style: .default) { [weak self] _ in
-                self?.openTrackpadWindow()
             })
             alert.addAction(UIAlertAction(title: "Disconnect", style: .destructive) { [weak self] _ in
                 self?.connectionManager.disconnect()
@@ -790,26 +778,6 @@ class MainViewController: UIViewController {
             popover.sourceView = settingsButton
             popover.sourceRect = settingsButton.bounds
             popover.permittedArrowDirections = [.up, .down]
-        }
-    }
-
-    private func openVideoOnlyWindow() {
-        let activity = NSUserActivity(activityType: AppDelegate.videoOnlyWindowActivityType)
-        activity.title = "HeadunitPad Video Only"
-        UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil) { error in
-            print("MainViewController: Failed to open video-only window: \(error)")
-        }
-        connectionManager.requestVideoRecoveryForNewDisplay()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
-            self?.connectionManager.requestVideoRecoveryForNewDisplay()
-        }
-    }
-
-    private func openTrackpadWindow() {
-        let activity = NSUserActivity(activityType: AppDelegate.trackpadWindowActivityType)
-        activity.title = "HeadunitPad Trackpad"
-        UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil) { error in
-            print("MainViewController: Failed to open trackpad window: \(error)")
         }
     }
 
