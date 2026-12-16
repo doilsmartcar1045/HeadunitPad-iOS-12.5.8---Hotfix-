@@ -21,28 +21,28 @@ current_task:
 
 current_task_progress:
   completed:
-    - Created branch ios12-wireless-ipad-mini2.
-    - Lowered app and test deployment targets to iOS 12.0.
-    - Changed the app entry point to create a UIWindow from AppDelegate on iOS 12.
-    - Replaced modern button configuration and system colors in the main connection UI with older UIKit APIs.
-    - Removed USB orchestration from ConnectionManager and removed USB controls from MainViewController.
-    - Removed TrollUSBHostKit project references, USB source files, USB tests, USB entitlements, and TrollStore IPA packaging script.
-    - Replaced the USB-specific packaging workflow with an arm64 generic iOS build workflow triggered on pushes to this branch.
+    - Created branch ios12-wireless-ipad-mini2 and draft PR #1.
+    - Lowered project, app, and test deployment targets to iOS 12.0.
+    - Added AppDelegate window startup for iOS 12 and guarded SceneDelegate for iOS 13+.
+    - Replaced modern UIKit button configuration, SF Symbols, and system label colors in the UI.
+    - Removed USB orchestration, USB UI, wired AAP handshake profile, USB sources/tests, TrollUSBHostKit, USB entitlements, and TrollStore IPA packaging.
+    - Changed AAP connection setup to the wireless profile only.
+    - Added a macOS GitHub Actions workflow that builds an arm64 iOS 12 app and packages an unsigned IPA.
+    - Set iPad mini 2 defaults to 800x480 and 30 FPS; limited available resolution choices to 800x480/1280x720 landscape and 768x1024 portrait.
     - Updated PRD and README for wireless-only iPad mini 2 / iOS 12.5.8 scope.
   verification:
-    - Static source scan found no remaining async/await or Task use in the scanned app Swift sources.
-    - Static source scan found no remaining UIButton.Configuration, SF Symbols, or newer system-label colors in the scanned primary UI.
-    - GitHub Actions API currently reports zero workflow runs for the branch; remote build not yet observed.
-    - No Xcode build or physical iPad mini 2 test has been completed in this environment.
+    - Static scan found no USB/AOA/TrollStore references in the remaining app source files.
+    - Static scan found no async/await or Task runtime usage in the remaining app Swift sources.
+    - Static scan found no UIButton.Configuration, SF Symbols, or iOS 13 system label colors in scanned app UI.
+    - GitHub Actions run 49778441494 is queued; no build result or artifact is available yet.
+    - No physical iPad mini 2 test has been completed.
 
 remaining:
   current_phase:
-    - Verify project file integrity and CocoaPods resolution.
-    - Fix compiler and availability errors from an iOS 12 generic arm64 build.
-    - Remove or guard remaining post-iOS-12 APIs.
-    - Tune default video resolution and frame rate for the A7 / 1 GB device.
-    - Verify wireless Helper and Direct Headunit Server paths.
-    - Perform physical iPad mini 2 / iOS 12.5.8 validation.
+    - Obtain a remote Xcode build result and fix compile/availability/dependency failures.
+    - Verify CocoaPods/OpenSSL-Universal compatibility with iOS 12.0.
+    - Verify the app launches on iPad mini 2 / iOS 12.5.8.
+    - Verify Wireless Helper and Direct Headunit Server paths.
+    - Validate video, audio, touch, microphone, GPS, reconnect, and foreground/background behavior on hardware.
   later:
-    - Complete media, microphone, GPS, reconnect, and background/foreground testing on device.
-    - Publish a reproducible install artifact and document installation.
+    - Publish a reproducible signed/unsigned install artifact and document installation after device acceptance.
