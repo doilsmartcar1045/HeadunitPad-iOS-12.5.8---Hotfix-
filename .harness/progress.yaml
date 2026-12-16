@@ -34,7 +34,7 @@ current_task_progress:
     - Static scan found no USB/AOA/TrollStore references in remaining app source files.
     - Static scan found no async/await or Task runtime usage in remaining app Swift sources.
     - Static scan found no UIButton.Configuration, SF Symbols, or iOS 13 system label colors in scanned app UI.
-    - GitHub Actions run 49778946088 is pending for the current PR code; no build result or artifact is available yet.
+    - Latest GitHub Actions PR build is queued or pending; no build result or artifact is available yet.
     - No physical iPad mini 2 test has been completed.
 
 remaining:
