@@ -426,9 +426,7 @@ class MainViewController: UIViewController {
         }
     }
 
-    /// The connection mode setting only selects between wireless strategies, so
-    /// every title here stays under the Wireless label. The wired path has its own
-    /// button and does not participate in the mode.
+    /// Connection modes select between the available wireless strategies.
     private func updateConnectButtonTitle() {
         let title: String
         switch ProjectionSettings.connectionMode {
