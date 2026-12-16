@@ -1,0 +1,48 @@
+name: iOS 12.5.8 Wireless Build
+
+on:
+  push:
+    branches:
+      - ios12-wireless-ipad-mini2
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for iPad mini 2 (arm64 / iOS 12)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install CocoaPods dependencies
+        run: pod install
+
+      - name: Build generic iOS device app
+        run: |
+          xcodebuild clean build \
+            -workspace HeadunitPad.xcworkspace \
+            -scheme HeadunitPad \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/HeadunitPadDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Upload unsigned app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeadunitPad-iOS12-arm64-app
+          path: ${{ runner.temp }}/HeadunitPadDerivedData/Build/Products/Release-iphoneos/HeadunitPad.app
+          if-no-files-found: error
