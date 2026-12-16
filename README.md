@@ -36,7 +36,7 @@ Both devices must be connected to a network that allows local device-to-device c
 
 Open HeadunitPad.xcworkspace in a recent Xcode installation, run pod install, and build the HeadunitPad scheme for a generic iOS device.
 
-The GitHub Actions workflow builds the arm64 iOS app bundle for the iOS 12 deployment target. The uploaded app bundle is unsigned; install/sign it using a sideloading method compatible with your device.
+The GitHub Actions workflow builds and packages an unsigned arm64 IPA for the iOS 12 deployment target. Re-sign the IPA with a sideloading tool before installing it on the iPad mini 2.
 
 ## Current validation status
 
