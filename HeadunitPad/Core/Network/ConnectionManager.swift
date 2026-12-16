@@ -475,9 +475,6 @@ extension ConnectionManager: AapTransportDelegate {
 
     func aapTransportDidDisconnect(_ transport: AapTransport) {
         guard transport === aapTransport else { return }
-        if transport.didReachRunning {
-            lastSessionTeardownLines = transport.teardownDiagnosticLines()
-        }
         connectedDevice = nil
         state = .disconnected
         updateStatus("Android Auto disconnected")
