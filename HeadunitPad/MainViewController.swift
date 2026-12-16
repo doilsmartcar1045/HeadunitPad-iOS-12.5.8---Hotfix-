@@ -660,7 +660,7 @@ class MainViewController: UIViewController {
     private func presentFpsMenu() {
         let alert = UIAlertController(title: "FPS", message: nil, preferredStyle: .actionSheet)
 
-        for option in [ProjectionFpsLimit.fps30, .fps60] {
+        for option in [ProjectionFpsLimit.fps30] {
             let title = option == ProjectionSettings.fpsLimit ? "\(option.title) (Current)" : option.title
             alert.addAction(UIAlertAction(title: title, style: .default) { [weak self] _ in
                 ProjectionSettings.fpsLimit = option
