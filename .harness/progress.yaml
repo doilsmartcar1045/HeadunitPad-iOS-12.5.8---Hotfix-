@@ -27,14 +27,14 @@ current_task_progress:
     - Replaced modern UIKit button configuration, SF Symbols, and system label colors in the UI.
     - Removed USB orchestration, USB UI, wired AAP handshake profile, USB sources/tests, TrollUSBHostKit, USB entitlements, and TrollStore IPA packaging.
     - Changed AAP connection setup to the wireless profile only.
-    - Added a macOS GitHub Actions workflow that builds an arm64 iOS 12 app and packages an unsigned IPA.
+    - Added a macOS 15 GitHub Actions workflow that builds an arm64 iOS 12 app and packages an unsigned IPA on PR code changes.
     - Set iPad mini 2 defaults to 800x480 and 30 FPS; limited available resolution choices to 800x480/1280x720 landscape and 768x1024 portrait.
     - Updated PRD and README for wireless-only iPad mini 2 / iOS 12.5.8 scope.
   verification:
-    - Static scan found no USB/AOA/TrollStore references in the remaining app source files.
-    - Static scan found no async/await or Task runtime usage in the remaining app Swift sources.
+    - Static scan found no USB/AOA/TrollStore references in remaining app source files.
+    - Static scan found no async/await or Task runtime usage in remaining app Swift sources.
     - Static scan found no UIButton.Configuration, SF Symbols, or iOS 13 system label colors in scanned app UI.
-    - GitHub Actions run 49778441494 is queued; no build result or artifact is available yet.
+    - GitHub Actions run 49778816619 is queued for the current code branch; no build result or artifact is available yet.
     - No physical iPad mini 2 test has been completed.
 
 remaining:
