@@ -46,7 +46,7 @@ verification:
   - Static scan: no USB/AOA/TrollStore references remain in scanned app source files.
   - Static scan: no async/await or Task runtime usage remains in scanned app Swift sources.
   - Static scan: no UIButton.Configuration, SF Symbols, or iOS 13 system label colors remain in scanned UI sources.
-  - GitHub Actions run 49778946088: pending; no job logs or build result available yet.
+  - Latest GitHub Actions PR build is queued or pending; no build result or artifact is available yet.
   - Local Xcode build: unavailable in this environment.
   - Physical device: not tested.
 
